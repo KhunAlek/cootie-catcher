@@ -175,10 +175,19 @@
     state.sets={};state.generatedConfig='';save();generateAll();message(t('round'));
   }
   function svgNode(tag,attributes={}){const node=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attributes))node.setAttribute(k,String(v));return node;}
+  // Illustrated corner artwork: Halloween keeps its accepted file; new themes live in ./art/<theme-id>.png.
+  // Themes not listed here keep the vector icon fallback until their artwork is ready.
+  const ILLUSTRATED_THEMES = new Set(['new-year','lunar-new-year','valentines']);
+  function artworkPathFor(themeId) {
+    if(themeId==='halloween') return './halloween.png';
+    if(ILLUSTRATED_THEMES.has(themeId)) return `./art/${themeId}.png`;
+    return null;
+  }
   function decorate(svg,theme) {
     const fold=svg.querySelector('g[transform="translate(5 30)"],g[transform="translate(8 22)"]');
     const cornerSvgs=[...fold.querySelectorAll(':scope > svg')];
-    if(theme.id==='halloween') {for(const node of cornerSvgs) node.querySelector('image')?.setAttribute('href','./halloween.png');return;}
+    const artwork=artworkPathFor(theme.id);
+    if(artwork) {for(const node of cornerSvgs) node.querySelector('image')?.setAttribute('href',artwork);return;}
     const parent=cornerSvgs[0]?.parentNode;
     for(const node of cornerSvgs) node.remove();
     const coords=[[1,1],[151,1],[151,151],[1,151]];
@@ -245,7 +254,12 @@
   async function print(students){
     if(!active()||students.some(x=>!state.sets[x]))return;
     await document.fonts.ready;
-    const image=new Image();image.src='./halloween.png';if(selectedTheme().id==='halloween') await image.decode().catch(()=>{});
+    const artwork=artworkPathFor(selectedTheme().id);
+    if(artwork){
+      const image=new Image();image.src=artwork;
+      try{await image.decode();if(!image.naturalWidth)throw new Error('empty image');}
+      catch(_){message(state.language==='th'?`โหลดภาพมุมกระดาษไม่สำเร็จ (${artwork}) จึงยังไม่ได้พิมพ์ กรุณารีเฟรชหน้าแล้วลองอีกครั้ง`:`The corner artwork could not be loaded (${artwork}), so nothing was printed. Please reload the page and try again.`,true);return;}
+    }
     setPageRule();els.printRoot.replaceChildren(...students.map(x=>pageFor(x,state.sets[x])));
     await new Promise(resolve=>requestAnimationFrame(resolve));window.print();
   }
