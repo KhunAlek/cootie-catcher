@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-labelledby="title desc">
+  <title id="title">Cootie catcher artwork crop map</title>
+  <desc id="desc">Four overlapping crop windows used by the current printable template over a 1254 by 1254 pixel artwork.</desc>
+  <rect width="1254" height="1254" fill="#f7f7f2"/>
+  <path d="M0 627H1254M627 0V1254" stroke="#c8c8c8" stroke-width="2" stroke-dasharray="12 12"/>
+  <g fill-opacity=".17" stroke-width="7">
+    <rect x="0" y="470" width="570" height="570" fill="#238b64" stroke="#14613d"/>
+    <rect x="754" y="0" width="500" height="500" fill="#2859c4" stroke="#173f9b"/>
+    <rect x="430" y="824" width="430" height="430" fill="#b14a33" stroke="#89321d"/>
+    <rect x="350" y="300" width="690" height="690" fill="#bd8d16" stroke="#866400"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">
+    <text x="22" y="515">Printed top left</text>
+    <text x="771" y="46">Printed top right</text>
+    <text x="447" y="1222">Printed bottom right</text>
+    <text x="369" y="344">Printed bottom left</text>
+  </g>
+</svg>

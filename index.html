@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Make printable classroom cootie catchers for holidays and festivals. Add student names, choose adult helpers, and print a class set.">
+  <title>Class Cootie Catchers</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f7dfb0'/%3E%3Cpath d='M6 6L32 22 58 6 42 32 58 58 32 42 6 58 22 32Z' fill='none' stroke='%23245b45' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23245b45'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<main class="app">
+  <header class="masthead">
+    <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M2 2 20 12 38 2 28 20 38 38 20 28 2 38 12 20Z" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></div><div><h1 data-i18n="title">Class Cootie Catchers</h1><p class="subhead" data-i18n="subtitle">Holiday and festival activities, ready to fold</p></div></div>
+    <label class="language"><span data-i18n="language">Language</span><select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="th">ไทย</option></select></label>
+  </header>
+  <div class="workspace">
+    <section class="panel controls" aria-label="Generator settings">
+      <div class="section">
+        <h2 class="section-title"><span class="step">1</span><span data-i18n="occasion">Choose an occasion</span></h2>
+        <div class="row">
+          <label class="field"><span data-i18n="country">Country</span><select id="countrySelect"><option value="all">All three</option><option value="us">United States</option><option value="uk">United Kingdom</option><option value="th">Thailand</option></select></label>
+          <label class="field"><span data-i18n="theme">Holiday or festival</span><select id="themeSelect"></select></label>
+        </div>
+        <label class="field" id="customWrap" hidden><span data-i18n="customEvent">Your occasion</span><input id="customEvent" maxlength="38" autocomplete="off" placeholder="e.g. School fair"></label>
+        <p class="note" data-i18n="occasionNote">Choose a classroom theme; dates and local observance vary.</p>
+      </div>
+      <div class="section">
+        <h2 class="section-title"><span class="step">2</span><span data-i18n="people">Add your class</span></h2>
+        <label class="field"><span data-i18n="studentNames">Student names</span><textarea id="namesInput" placeholder="One name per line, or paste a list" spellcheck="false"></textarea><small data-i18n="namesHint">Paste names separated by lines, commas, or tabs.</small></label>
+        <label class="field"><span data-i18n="adultCount">Adults who can join</span><select id="adultCount"></select></label>
+        <div id="adultFields" class="adult-fields"></div>
+      </div>
+      <div class="section">
+        <h2 class="section-title"><span class="step">3</span><span data-i18n="makePrint">Make and print</span></h2>
+        <label class="field"><span data-i18n="paper">Paper</span><select id="paperSelect"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+        <div class="button-row"><button id="generateAll" class="primary" data-i18n="generateClass">Generate class set</button></div>
+        <div class="button-row two"><button id="generateAgain" disabled data-i18n="generateAgain">Regenerate selected</button><button id="newRound" disabled data-i18n="newRound">New round</button></div>
+        <div class="button-row two"><button id="printCurrent" disabled data-i18n="printCurrent">Print selected</button><button id="printAll" disabled data-i18n="printClass">Print class</button></div>
+        <p class="note" data-i18n="printHint">Print at 100% / Actual Size, with browser headers and footers off.</p>
+        <div id="warning" class="warning" role="alert"></div><div id="status" class="status" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="panel output" aria-label="Printable preview">
+      <div class="output-top"><h2 data-i18n="preview">Preview</h2><label class="field"><span data-i18n="selectedStudent">Selected student</span><select id="studentSelect" disabled></select></label></div>
+      <div class="output-body"><div class="preview-wrap" id="preview"><div class="empty" data-i18n="empty">Add names and generate a class set to see the printable page.</div></div><section class="editor"><h3 data-i18n="editChallenges">Edit challenges</h3><div id="editList"></div><p class="note" data-i18n="editHint">Edits update the preview. Keep challenges short enough to fit.</p></section></div>
+      <div class="privacy"><span data-i18n="privacy">Names and edits stay in this browser. No account needed.</span><button id="clearData" class="quiet" data-i18n="clearData">Clear saved data</button></div>
+    </section>
+  </div>
+  <section class="panel howto" aria-labelledby="howToTitle">
+    <h2 id="howToTitle" data-i18n="howToTitle">After printing: make and play</h2>
+    <div class="howto-grid">
+      <div>
+        <h3 data-i18n="howToMake">Make each catcher</h3>
+        <ol>
+          <li data-i18n="howToMake1">Print one catcher for each student. Let them color the four corner pictures, then cut out the square along the solid outer line.</li>
+          <li data-i18n="howToMake2">Place the printed side down. Fold along both diagonals and unfold. Fold all four corners to the center. Turn it over, fold the corners to the center again, then fold in half. Slide thumbs and forefingers into the four pockets.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 data-i18n="howToPlay">Play in pairs</h3>
+        <ol>
+          <li data-i18n="howToPlay1">One student holds the catcher; the other picks a picture. Open and close the catcher four times.</li>
+          <li data-i18n="howToPlay2">The partner picks a visible number. Open and close the catcher that many times.</li>
+          <li data-i18n="howToPlay3">The partner picks one final number. Lift its flap, read the challenge, and do it. Swap roles and play again. Invite anyone named in a challenge to join if they want to.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="printRoot"></div>
+<template id="pageTemplate"><div class="print-page"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+width="210mm" height="297mm" viewBox="0 0 210 297">
+<rect width="210" height="297" fill="white"/>
+<text x="105" y="17" text-anchor="middle" font-family="AcceptedSans, sans-serif"
+font-size="6.7" font-weight="700" data-title="">Your Cootie Catcher</text>
+<g transform="translate(5 30)">
+<svg x="1" y="1" width="48" height="48" viewBox="0 470 570 570" overflow="hidden"><image x="0" y="0" width="1254" height="1254" href=""/></svg>
+<svg x="151" y="1" width="48" height="48" viewBox="754 0 500 500" overflow="hidden"><image x="0" y="0" width="1254" height="1254" href=""/></svg>
+<svg x="151" y="151" width="48" height="48" viewBox="430 824 430 430" overflow="hidden"><image x="0" y="0" width="1254" height="1254" href=""/></svg>
+<svg x="1" y="151" width="48" height="48" viewBox="350 300 690 690" overflow="hidden"><image x="0" y="0" width="1254" height="1254" href=""/></svg>
+<g fill="none" stroke="black" stroke-width="0.22" stroke-dasharray="1.4 1.1">
+<path d="M100 0 L200 100 L100 200 L0 100 Z"/>
+<path d="M50 0 V50 H0 M150 0 V50 H200 M200 150 H150 V200 M50 200 V150 H0"/>
+<path d="M100 0 V200 M0 100 H200 M50 50 L150 150 M150 50 L50 150"/>
+</g>
+<text x="0" y="2.5" transform="translate(66.667 16.667) rotate(0)" text-anchor="middle" font-family="AcceptedSans, sans-serif" font-size="8" font-weight="700">1</text>
+<g data-challenge="1" transform="translate(83.333 50) rotate(0)" font-family="AcceptedSans, sans-serif" font-size="3.8" font-weight="600" text-anchor="middle"></g>
+<text x="0" y="2.5" transform="translate(133.333 16.667) rotate(0)" text-anchor="middle" font-family="AcceptedSans, sans-serif" font-size="8" font-weight="700">2</text>
+<g data-challenge="2" transform="translate(116.667 50) rotate(0)" font-family="AcceptedSans, sans-serif" font-size="3.8" font-weight="600" text-anchor="middle"></g>
+<text x="0" y="2.5" transform="translate(183.333 66.667) rotate(90)" text-anchor="middle" font-family="AcceptedSans, sans-serif" font-size="8" font-weight="700">3</text>
+<g data-challenge="3" transform="translate(150 83.333) rotate(90)" font-family="AcceptedSans, sans-serif" font-size="3.8" font-weight="600" text-anchor="middle"></g>
+<text x="0" y="2.5" transform="translate(183.333 133.333) rotate(90)" text-anchor="middle" font-family="AcceptedSans, sans-serif" font-size="8" font-weight="700">4</text>
+<g data-challenge="4" transform="translate(150 116.667) rotate(90)" font-family="AcceptedSans, sans-serif" font-size="3.8" font-weight="600" text-anchor="middle"></g>
+<text x="0" y="2.5" transform="translate(133.333 183.333) rotate(180)" text-anchor="middle" font-family="AcceptedSans, sans-serif" font-size="8" font-weight="700">5</text>
+<g data-challenge="5" transform="translate(116.667 150) rotate(180)" font-family="AcceptedSans, sans-serif" font-size="3.8" font-weight="600" text-anchor="middle"></g>
+<text x="0" y="2.5" transform="translate(66.667 183.333) rotate(180)" text-anchor="middle" font-family="AcceptedSans, sans-serif" font-size="8" font-weight="700">6</text>
+<g data-challenge="6" transform="translate(83.333 150) rotate(180)" font-family="AcceptedSans, sans-serif" font-size="3.8" font-weight="600" text-anchor="middle"></g>
+<text x="0" y="2.5" transform="translate(16.667 133.333) rotate(270)" text-anchor="middle" font-family="AcceptedSans, sans-serif" font-size="8" font-weight="700">7</text>
+<g data-challenge="7" transform="translate(50 116.667) rotate(270)" font-family="AcceptedSans, sans-serif" font-size="3.8" font-weight="600" text-anchor="middle"></g>
+<text x="0" y="2.5" transform="translate(16.667 66.667) rotate(270)" text-anchor="middle" font-family="AcceptedSans, sans-serif" font-size="8" font-weight="700">8</text>
+<g data-challenge="8" transform="translate(50 83.333) rotate(270)" font-family="AcceptedSans, sans-serif" font-size="3.8" font-weight="600" text-anchor="middle"></g>
+<rect x="0" y="0" width="200" height="200" fill="none" stroke="black" stroke-width="0.35"/>
+</g>
+<text x="105" y="248" text-anchor="middle" font-family="AcceptedSans, sans-serif" font-size="5" font-weight="700">Color. Cut. Fold. Play.</text>
+</svg></div></template>
+</body>
+</html>
